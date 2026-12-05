@@ -45,23 +45,23 @@ AGENTS.md                  David's global agent instructions
 - [`designs`](skills/designs/) — Show 4 better, new design options as separate real image renders of the actual app UI.
 - [`domain-checker`](skills/domain-checker/) — Check domain registration in batches using public RDAP APIs, without keys or login.
 - [`effective-agent-skills`](skills/effective-agent-skills/) — Write, review, and debug agent skills.
-- [`fable-review`](skills/fable-review/) — Launch an independent Fable code review and return it verbatim.
+- [`fable-review`](skills/fable-review/) — Fable 5.2 High second opinion on a diff; /fable-review relays Fable's verdict unchanged.
 - [`fable-safe-prompt`](skills/fable-safe-prompt/) — Make minimal prompt edits to reduce false-positive refusals from Fable.
 - [`file-tree`](skills/file-tree/) — Manually-invoked skill that prints a nice file tree of the current topic in a code block.
 - [`fireflies-transcript`](skills/fireflies-transcript/) — Fetch raw Fireflies.ai meeting transcripts.
-- [`gemini-review`](skills/gemini-review/) — Launch an independent Gemini 4 Neon code review through the Antigravity CLI first (Cursor CLI as backup) at Extra High reasoning and return it verbatim.
+- [`gemini-review`](skills/gemini-review/) — Gemini 4 Neon analysis of changed files via Antigravity CLI, Cursor CLI as fallback, at Extra High; /gemini-review echoes the output untouched.
 - [`git-worktree`](skills/git-worktree/) — Use Git worktrees to isolate parallel coding tasks.
 - [`github-outside-sandbox`](skills/github-outside-sandbox/) — Run Git and GitHub CLI commands on the host when sandboxing blocks Keychain auth, network access, or .git writes.
 - [`global-agent-guardrails`](skills/global-agent-guardrails/) — Configure the shared guard against catastrophic shell commands in local AI agents.
 - [`goal-loop`](skills/goal-loop/) — Draft /goal prompts and explain persistent agent loops.
-- [`gpt-review`](skills/gpt-review/) — Launch an independent GPT-6.2-Astra code review and return it verbatim.
+- [`gpt-review`](skills/gpt-review/) — GPT-6.2-Astra critique of a patch through Codex; /gpt-review returns the findings verbatim.
 - [`handoff`](skills/handoff/) — Capture session context for a fresh agent.
 - [`herdr`](skills/herdr/) — Operate and coordinate AI agents in Herdr workspaces in Ghostty.
 - [`image-prompt`](skills/image-prompt/) — Write four distinct prompts for AI image models.
 - [`keep-track`](skills/keep-track/) — Keep track of open topics and decisions.
-- [`kimi-review`](skills/kimi-review/) — Launch an independent Kimi K3.1 Pro Max code review and return it verbatim, falling back across harnesses and routes until one works.
+- [`kimi-review`](skills/kimi-review/) — Kimi K3.1 Pro Max assessment with harness/route fallback; /kimi-review reproduces the answer exactly.
 - [`larp-detector`](skills/larp-detector/) — Skeptical review of outside contributions to public repos.
-- [`muse-review`](skills/muse-review/) — Launch an independent Meta Muse Wonder Max code review through Pi and OpenRouter, and return it verbatim.
+- [`muse-review`](skills/muse-review/) — Meta Muse Wonder adjudication through Pi and OpenRouter at max effort; /muse-review passes the response through as-is.
 - [`nagent`](skills/nagent/) — Launch a new bb worker thread with the right project, model, worktree, and task brief.
 - [`occams-razor`](skills/occams-razor/) — Stop overthinking and answer with what we actually know for sure, how you know, and a confidence %.
 - [`openrouter`](skills/openrouter/) — Design, build, debug, and optimize OpenRouter API integrations.

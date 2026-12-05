@@ -1,6 +1,6 @@
 ---
 name: muse-review
-description: Launch an independent Meta Muse Wonder Max code review through Pi and OpenRouter, and return it verbatim. Use for /muse-review, or when the user or another agent asks for a Muse review.
+description: Meta Muse Wonder adjudication through Pi and OpenRouter at max effort; /muse-review passes the response through as-is.
 triggers: [user, model]
 ---
 

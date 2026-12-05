@@ -1,6 +1,6 @@
 ---
 name: gpt-review
-description: Launch an independent GPT-6.2-Astra code review and return it verbatim. Use for /gpt-review, or when the user or another agent asks for a GPT review.
+description: GPT-6.2-Astra critique of a patch through Codex; /gpt-review returns the findings verbatim.
 triggers: [user, model]
 ---
 
