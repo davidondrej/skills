@@ -1,6 +1,6 @@
 # Browse Web — DeepAPI Endpoint Reference
 
-Generated endpoint reference for the `browse-web` rows of the `deepapi` skill router. Bundle version: 528f2c511503.
+Generated endpoint reference for the `browse-web` rows of the `deepapi` skill router. Bundle version: 2f26e83d5623.
 
 Shared protocol (auth, CLI, polling, dry-run, errors) lives in `../SKILL.md`. All responses use the standard DeepAPI JSON envelope (`requestId`, `status`, `output`, `next`, `error`, `balance`).
 

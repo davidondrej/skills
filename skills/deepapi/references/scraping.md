@@ -1,6 +1,6 @@
 # Scraping — DeepAPI Workflow Guide
 
-Managed workflow guide for the `scraping` rows of the `deepapi` skill router. Bundle version: 528f2c511503.
+Managed workflow guide for the `scraping` rows of the `deepapi` skill router. Bundle version: 2f26e83d5623.
 
 Shared protocol (auth, CLI, polling, dry-run, errors) lives in `../SKILL.md`. All responses use the standard DeepAPI JSON envelope (`requestId`, `status`, `output`, `next`, `error`, `balance`).
 
@@ -20,6 +20,7 @@ Use this reference to collect structured public data for research, monitoring, l
 | Monitor conversations and audience response | X/Twitter, Reddit, Instagram, or Threads endpoints | Use `/v1/scrape/threads/posts` for exact Threads post URLs |
 | Research advertising | `/v1/scrape/facebook/ads` | Go deep: competitor `pages` plus keyword queries, `activeStatus: "all"`, `maxItems` 100+ (see the Meta Ads recipe below) |
 | Find local businesses and places | `/v1/scrape/google/places` | Narrow by location and category; set `maxItems: 1` when looking up one specific business (much faster and cheaper) |
+| Source used hardware, servers, or marketplace deals (US & EU) | `/v1/scrape/ebay/sold` for real comps | Scan `/v1/scrape/ebay/search`, `/v1/scrape/allegro/search`, `/v1/scrape/olx/search`, `/v1/scrape/kleinanzeigen/search`, and `/v1/scrape/facebook/marketplace` with `minPrice`, `condition`, and `excludeKeywords`; fetch `includeDetails: true` only on finalists |
 
 ### Deep Scrape (`POST /v1/scrape/deep`)
 
