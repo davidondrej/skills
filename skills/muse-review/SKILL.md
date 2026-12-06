@@ -10,7 +10,7 @@ Always use **Meta Muse Wonder at Max reasoning** through the Pi harness and the 
 
 ## Run
 
-Read `/room-cli` and follow its launch checks. Reuse the current environment, including uncommitted work, and use `--parent-self` when coordinating.
+Read `/room-cli` and follow its launch checks. Reuse the current environment, including uncommitted work, and use `--parent-self` when coordinating. In a Cloud thread, pass `--shared-sandbox` and never copy the repo to `/tmp` (read in place or use `git worktree` without installing).
 
 Always spawn with exactly these flags:
 

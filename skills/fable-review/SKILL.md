@@ -21,14 +21,15 @@ Use **Fable 5.2 High** through the Claude Code harness, orchestrated by [Cloudro
 
 1. Write the brief to a file.
 2. Cloud thread:
-   `room-cli thread spawn --provider claude-code --model claude-fable-5-2 --reasoning-level high --title "Fable review: <topic>" --prompt-file brief.md`
+   `room-cli thread spawn --shared-sandbox --provider claude-code --model claude-fable-5-2 --reasoning-level high --title "Fable review: <topic>" --prompt-file brief.md`
+   (Never copy the repo to `/tmp`; read in place or use `git worktree` without installing.)
 3. Local thread on the Mac:
    `room-cli thread spawn --parent-self --project "$ROOM_PROJECT_ID" --provider claude-code --model claude-fable-5-2 --reasoning-level high --title "Fable review: <topic>" --prompt-file brief.md`
 4. If it fails, report the exact error as a blocker. Never switch to the backup or downgrade silently.
 
 ## Prove the model (if the user asks)
 
-From a Cloud thread, run the Mac's CLI. `R` is the path to the Cloudroom app's bundled `room-cli` run via the app binary with `ELECTRON_RUN_AS_NODE=1`:
+From a Cloud thread, run the Mac's CLI. `R` is the path to the Mac's `room-cli` binary:
 
 - `room-cli mac run "$R thread show CHILD_ID --json"` should show `.execution.model = claude-fable-5-2` and `.execution.reasoningLevel = high`.
 - `room-cli mac run "$R thread log CHILD_ID --json"`: the first `client/turn/requested` event records the model and effort sent to the harness.
