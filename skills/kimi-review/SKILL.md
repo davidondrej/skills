@@ -28,7 +28,7 @@ After a `models.json` edit, Cloudroom's Pi catalog can stay stale for about 5 id
 
 ## Run
 
-Read `/room-cli` and follow its launch checks. Reuse the current environment, including uncommitted work, and use `--parent-self`.
+Read `/room-cli` and follow its launch checks. Reuse the current environment, including uncommitted work, and use `--parent-self`. In a Cloud thread, pass `--shared-sandbox` and never copy the repo to `/tmp` (read in place or use `git worktree` without installing).
 
 A route fails when the spawn errors, `room-cli thread show` reports a different model or effort, or the first turn errors (gateway errors, auth errors, an empty balance). Stop and archive the failed thread, note its error, and try the next route.
 
