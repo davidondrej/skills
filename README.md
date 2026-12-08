@@ -38,6 +38,7 @@ AGENTS.md                  David's global agent instructions
 - [`boat`](skills/boat/) — Manage Boat (boat.dev, formerly Box by Ascii) cloud sandboxes via API, CLI, and SSH.
 - [`cmux`](skills/cmux/) — Control the cmux macOS terminal app: workspaces, panes, surfaces, browsers, notifications, settings, and hooks.
 - [`codex-subagent`](skills/codex-subagent/) — Launch OpenAI Codex CLI as a subagent (ChatGPT subscription auth, no API key).
+- [`decision-models`](skills/decision-models/) — Choose and compare System One decision models, gateways, and rerankers.
 - [`decisions`](skills/decisions/) — Ask the agent to list all choices it made during the current work that it is not confident of.
 - [`deep-research`](skills/deep-research/) — Run deep research through DeepAPI and save a report with sources.
 - [`deep-scrape`](skills/deep-scrape/) — Build sourced JSON dossiers on people, companies, or topics with DeepAPI.
