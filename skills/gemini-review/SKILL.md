@@ -1,6 +1,6 @@
 ---
 name: gemini-review
-description: Launch an independent Gemini 4 Neon code review through the Antigravity CLI first (Cursor CLI as backup) at Extra High reasoning and return it verbatim. Use for /gemini-review, or when the user or another agent asks for a Gemini review.
+description: Gemini 4 Neon analysis of changed files via Antigravity CLI, Cursor CLI as fallback, at Extra High; /gemini-review echoes the output untouched.
 triggers: [user, model]
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: fable-review
-description: Launch an independent Fable code review and return it verbatim. Use for /fable-review, or when the user or another agent asks for a Fable review.
+description: Fable 5.2 High second opinion on a diff; /fable-review relays Fable's verdict unchanged.
 triggers: [user, model]
 ---
 
