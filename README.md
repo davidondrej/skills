@@ -50,6 +50,7 @@ AGENTS.md                  David's global agent instructions
 - [`fable-safe-prompt`](skills/fable-safe-prompt/) — Make minimal prompt edits to reduce false-positive refusals from Fable.
 - [`file-tree`](skills/file-tree/) — Manually-invoked skill that prints a nice file tree of the current topic in a code block.
 - [`fireflies-transcript`](skills/fireflies-transcript/) — Fetch raw Fireflies.ai meeting transcripts.
+- [`five-sentences`](skills/five-sentences/) — Rephrase a long answer as five short, conversational, plain-English sentences, reasoned like a great staff engineer.
 - [`gemini-review`](skills/gemini-review/) — Launch an independent Gemini 4 Neon code review through the Antigravity CLI first (Cursor CLI as backup) at Extra High reasoning and return it verbatim.
 - [`git-worktree`](skills/git-worktree/) — Use Git worktrees to isolate parallel coding tasks.
 - [`github-outside-sandbox`](skills/github-outside-sandbox/) — Run Git and GitHub CLI commands on the host when sandboxing blocks Keychain auth, network access, or .git writes.
