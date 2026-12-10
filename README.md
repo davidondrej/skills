@@ -81,6 +81,7 @@ AGENTS.md                  David's global agent instructions
 - [`stop-overthinking`](skills/stop-overthinking/) — Manually-invoked skill that stops overthinking and forces a short, practical decision.
 - [`total-review`](skills/total-review/) — Run five independent max-effort reviews (Fable 5.1, Opus 5.5, GPT-6 Astra, GPT-6.1 Sol, Muse Wonder), merge their findings, and fix only what the user approves.
 - [`varied-search`](skills/varied-search/) — Research a topic across the web, GitHub, and X/Twitter with DeepAPI and produce a concise Markdown report.
+- [`visual-options`](skills/visual-options/) — Show several different ways to solve a problem as rendered before/after images, each compared with how it works today.
 
 ## Contributing
 
