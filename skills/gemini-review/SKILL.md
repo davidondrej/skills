@@ -39,6 +39,8 @@ Give neutral context: scope, paths, intended behavior, and diff/base revision. A
 
 Include this sentence in the brief, word for word: "During your final answer, Rate each issue you find from 1 to 10 on how often it would happen, and 1-10 on how bad it would be"
 
+Also include this sentence, word for word: "make your final review summary VERY FUCKING CONCISE"
+
 ## Result
 
 **Be patient.** A Gemini review often runs 20+ minutes, and `thread output` stays empty until it ends. Silence is not failure: never kill it for being slow. Check it about every 7 minutes; only a real error or a thread that stopped without a reply counts as a failure.
