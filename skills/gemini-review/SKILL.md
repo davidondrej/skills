@@ -39,7 +39,13 @@ Give neutral context: scope, paths, intended behavior, and diff/base revision. A
 
 Include this sentence in the brief, word for word: "During your final answer, Rate each issue you find from 1 to 10 on how often it would happen, and 1-10 on how bad it would be"
 
-Also include this sentence, word for word: "make your final review summary VERY FUCKING CONCISE"
+Also include this text, word for word:
+
+```
+make your final review summary VERY FUCKING CONCISE
+
+answer in short, in plain english. BE EXTREMELY CONCISE.
+```
 
 ## Result
 
