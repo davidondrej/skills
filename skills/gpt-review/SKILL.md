@@ -1,12 +1,12 @@
 ---
 name: gpt-review
-description: Launch an independent GPT-6.3-Astra code review through Codex first (Cursor CLI as backup) and return it verbatim. Use for /gpt-review, or when the user or another agent asks for a GPT review.
+description: Launch an independent GPT-6.3-Astra code review at Max reasoning through Codex first (Cursor CLI as backup) and return it verbatim. Use for /gpt-review, or when the user or another agent asks for a GPT review.
 triggers: [user, model]
 ---
 
 # GPT Review
 
-Always use **GPT-6.3-Astra**, orchestrated by [Cloudroom](https://www.cloudroom.dev). Default to **Extra High reasoning on the Default tier (not Fast)**. Use another effort or tier only when the user explicitly asks. Never use another model. Try **Codex** first; use the **Cursor CLI** only as a backup.
+Always use **GPT-6.3-Astra** at **Max reasoning**, orchestrated by [Cloudroom](https://www.cloudroom.dev). Never use another model or effort. Use the **Default tier (not Fast)** unless the user explicitly asks for another. Try **Codex** first; use the **Cursor CLI** only as a backup.
 
 ## Run
 
@@ -14,16 +14,16 @@ Read `/room-cli` and follow its launch checks. Reuse the current environment, in
 
 ### Primary: Codex
 
-`--provider codex --model gpt-6.3-astra --reasoning-level xhigh --service-tier default`
+`--provider codex --model gpt-6.3-astra --reasoning-level max --service-tier default`
 
-- Before spawning, confirm `room-cli provider models codex --json` lists `gpt-6.3-astra` with `xhigh`.
-- After spawning, confirm with `room-cli thread show` that the thread runs `gpt-6.3-astra` at `xhigh` on the `default` tier.
+- Before spawning, confirm `room-cli provider models codex --json` lists `gpt-6.3-astra` with `max`.
+- After spawning, confirm with `room-cli thread show` that the thread runs `gpt-6.3-astra` at `max` on the `default` tier.
 
 ### Backup: Cursor CLI
 
-`--provider cursor --model gpt-6.3-astra --reasoning-level xhigh` (Local threads: `acp-cursor`)
+`--provider cursor --model gpt-6.3-astra --reasoning-level max` (Local threads: `acp-cursor`)
 
-- Use it only when Codex fails. Before spawning, confirm `room-cli provider models cursor --selected-model gpt-6.3-astra --json` lists `gpt-6.3-astra` with `xhigh`.
+- Use it only when Codex fails. Before spawning, confirm `room-cli provider models cursor --selected-model gpt-6.3-astra --json` lists `gpt-6.3-astra` with `max`.
 - In a Cloud thread, Cursor can't share a sandbox: start a plain child, never `--shared-sandbox`.
 
 ### Failure
