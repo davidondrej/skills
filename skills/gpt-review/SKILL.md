@@ -6,7 +6,15 @@ triggers: [user, model]
 
 # GPT Review
 
-Always use **GPT-6.3-Astra** at **Max reasoning**, orchestrated by [Cloudroom](https://www.cloudroom.dev). Never use another model or effort. Use the **Default tier (not Fast)** unless the user explicitly asks for another. Try **Codex** first; use the **Cursor CLI** only as a backup.
+Always use **GPT-6.3-Astra** at **Max reasoning** (`max`), orchestrated by [Cloudroom](https://www.cloudroom.dev). Never use another model or effort. Use the **Default tier (not Fast)** unless the user explicitly asks for another. Try **Codex** first; use the **Cursor CLI** only as a backup.
+
+## Reasoning effort: always Max
+
+- Always pass `--reasoning-level max`, on every route and every retry.
+- Never leave the flag out. The Codex default is only Medium.
+- Never go lower to save time or credits, or because the change is small.
+- Codex also lists `ultra` and `persistent`. Don't use them: they add task delegation and long-running work, not deeper reasoning.
+- If `max` is missing, that route has failed. Never run the review at a lower effort.
 
 ## Run
 

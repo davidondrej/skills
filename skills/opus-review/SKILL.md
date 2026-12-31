@@ -1,22 +1,35 @@
 ---
 name: opus-review
-description: Launch an independent Opus code review and return it verbatim. Use for /opus-review, or when the user or another agent asks for an Opus review.
+description: Launch an independent Opus 5.6 code review at Max reasoning through Claude Code and return it verbatim. Use for /opus-review, or when the user or another agent asks for an Opus review.
 triggers: [user, model]
 ---
 
 # Opus Review
 
-Always use **Opus 5.6 Max** (`claude-opus-5-6`, `max` reasoning) through Claude Code, orchestrated by Cloudroom.
+Always use **Opus 5.6** (`claude-opus-5-6`) at **Max reasoning** (`max`) through Claude Code, orchestrated by Cloudroom. Never use another model or effort.
+
+## Reasoning effort: always Max
+
+- Always pass `--reasoning-level max`, on every route and every retry.
+- Never leave the flag out. The Claude Code default is only High.
+- Never go lower to save time or credits, or because the change is small.
+- Claude Code also lists `ultracode`. Don't use it: it is Extra High plus multi-agent work, which is below Max.
+- If `max` is missing, stop and report it. Never run the review at a lower effort.
 
 ## Run
 
-Read `/room-cli` and follow its launch checks. Discover provider/model/effort IDs rather than guessing. Reuse the current environment, including uncommitted work, and use `--parent-self` when coordinating. In a Cloud thread, pass `--shared-sandbox` (except for the Cursor fallback) and never copy the repo to `/tmp` (read in place or use `git worktree` without installing).
+`--provider claude-code --model claude-opus-5-6 --reasoning-level max`
+
+- Before spawning, confirm `room-cli provider models claude-code --json` lists `claude-opus-5-6` with `max`.
+- After spawning, confirm with `room-cli thread show` that the thread runs `claude-opus-5-6` at `max`.
+
+Read `/room-cli` and follow its launch checks. Reuse the current environment, including uncommitted work, and use `--parent-self` when coordinating. In a Cloud thread, pass `--shared-sandbox` (except for the Cursor fallback) and never copy the repo to `/tmp` (read in place or use `git worktree` without installing).
 
 If the user names another harness, read its skill and use it with the same model, effort, workspace, brief, and output requirements.
 
 ## Subscription fallback
 
-Only on a confirmed Claude subscription limit: stop its reviewer to prevent duplicate retries, tell the user, and launch a fresh Cursor CLI reviewer with the same settings and brief. Use Cloudroom's Cursor provider; for direct execution, read `/cursor-cli` and verify model options with `cursor-agent --list-models`.
+Only on a confirmed Claude subscription limit: stop its reviewer to prevent duplicate retries, tell the user, and launch a fresh Cursor CLI reviewer with the same brief: `--provider cursor --model claude-opus-5-6 --reasoning-level max` (Local threads: `acp-cursor`). Use Cloudroom's Cursor provider; for direct execution, read `/cursor-cli` and verify model options with `cursor-agent --list-models`.
 
 Report other failures or unavailable model/effort as blockers. Never silently downgrade, switch accounts, enable paid overages, or buy credits.
 

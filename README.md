@@ -67,7 +67,7 @@ AGENTS.md                  David's global agent instructions
 - [`nagent`](skills/nagent/) — Launch a new bb worker thread with the right project, model, worktree, and task brief.
 - [`occams-razor`](skills/occams-razor/) — Stop overthinking and answer with what we actually know for sure, how you know, and a confidence %.
 - [`openrouter`](skills/openrouter/) — Design, build, debug, and optimize OpenRouter API integrations.
-- [`opus-review`](skills/opus-review/) — Launch an independent Opus code review and return it verbatim.
+- [`opus-review`](skills/opus-review/) — Launch an independent Opus 5.6 code review at Max reasoning through Claude Code and return it verbatim.
 - [`persistent-localhost`](skills/persistent-localhost/) — Manage persistent dev servers, APIs, and other local processes on a port using macOS LaunchAgents.
 - [`prompt-for-others`](skills/prompt-for-others/) — Write a prompt teammates can give their AI agents to apply a fix, upgrade, or setup change.
 - [`read-all-adrs`](skills/read-all-adrs/) — Read every ADR markdown file in the project's docs/adr/ folder so you have full context on past decisions.

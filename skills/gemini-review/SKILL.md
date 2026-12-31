@@ -6,7 +6,15 @@ triggers: [user, model]
 
 # Gemini Review
 
-Always use **Gemini 4 Neon** (`gemini-4-neon`) at **Extra High reasoning** (`xhigh`), orchestrated by [Cloudroom](https://www.cloudroom.dev). Try the **Antigravity CLI** first; use the **Cursor CLI** only as a backup. The model and effort never change.
+Always use **Gemini 4 Neon** (`gemini-4-neon`) at **Extra High reasoning** (`xhigh`), its highest level, orchestrated by [Cloudroom](https://www.cloudroom.dev). Try the **Antigravity CLI** first; use the **Cursor CLI** only as a backup. The model and effort never change.
+
+## Reasoning effort: always Extra High
+
+- Always pass `--reasoning-level xhigh`, on every route and every retry.
+- Never leave the flag out. The default can be lower.
+- Never go lower to save time or credits, or because the change is small.
+- Gemini 4 Neon has no `max`. Extra High is its maximum, so never pass `max`.
+- If `xhigh` is missing, that route has failed. Never run the review at a lower effort.
 
 ## Routes
 
