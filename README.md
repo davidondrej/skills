@@ -57,6 +57,7 @@ AGENTS.md                  David's global agent instructions
 - [`global-agent-guardrails`](skills/global-agent-guardrails/) — Configure the shared guard against catastrophic shell commands in local AI agents.
 - [`goal-loop`](skills/goal-loop/) — Draft /goal prompts and explain persistent agent loops.
 - [`gpt-review`](skills/gpt-review/) — Launch an independent GPT-6.3-Astra code review at Max reasoning through Codex first (Cursor CLI as backup) and return it verbatim.
+- [`grok-review`](skills/grok-review/) — Launch an independent Grok 5 Beta code review through Grok Build first (Cursor CLI as backup) at the highest reasoning each one offers and return it verbatim.
 - [`handoff`](skills/handoff/) — Capture session context for a fresh agent.
 - [`herdr`](skills/herdr/) — Operate and coordinate AI agents in Herdr workspaces in Ghostty.
 - [`image-prompt`](skills/image-prompt/) — Write four distinct prompts for AI image models.
