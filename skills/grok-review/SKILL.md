@@ -1,27 +1,27 @@
 ---
 name: grok-review
-description: Launch an independent Grok 5 Beta code review through Grok Build first (Cursor CLI as backup) at the highest reasoning each one offers and return it verbatim. Use for /grok-review, or when the user or another agent asks for a Grok review.
+description: Launch an independent Grok 5 Beta code review through Grok Build first (Cursor CLI as backup) at Max reasoning and return it verbatim. Use for /grok-review, or when the user or another agent asks for a Grok review.
 triggers: [user, model]
 ---
 
 # Grok Review
 
-Always use **Grok 5 Beta** (`grok-5-beta`), orchestrated by [Cloudroom](https://www.cloudroom.dev). Try **Grok Build** first; use the **Cursor CLI** only as a backup. The model never changes.
+Always use **Grok 5 Beta** (`grok-5-beta`) at **Max reasoning** (`max`), orchestrated by [Cloudroom](https://www.cloudroom.dev). Try **Grok Build** first; use the **Cursor CLI** only as a backup. The model and effort never change.
 
-## Reasoning effort: always the highest
+## Reasoning effort: always Max
 
-- Always pass `--reasoning-level`, on every route and every retry. Never leave it out: the default can be lower.
-- Grok Build: `max` if the model check lists it, otherwise `high`. Cloudroom's Grok Build list can stop at `high`, and a spawn above the list is refused.
-- Cursor: always `max`.
-- Never go lower to save time or credits, or because the change is small. If Grok Build lists neither level, or Cursor lacks `max`, that route has failed.
+- Always pass `--reasoning-level max`, on every route and every retry.
+- Never leave the flag out. The default is lower.
+- Never go lower to save time or credits, or because the change is small.
+- If `max` is missing, that route has failed. Never run the review at a lower effort. Older Cloudroom versions list Grok Build only up to `high`: go straight to Cursor.
 
 ## Routes
 
 ### Primary: Grok Build
 
-`--provider acp-grok --model grok-5-beta --reasoning-level high` (or `max`, see above)
+`--provider acp-grok --model grok-5-beta --reasoning-level max`
 
-Before spawning, confirm `room-cli provider models acp-grok --json` lists `grok-5-beta`, and read its levels.
+Before spawning, confirm `room-cli provider models acp-grok --json` lists `grok-5-beta` with `max`.
 
 ### Backup: Cursor CLI
 
@@ -38,7 +38,7 @@ Read `/room-cli` and follow its launch checks.
 - **Local thread:** reuse the current environment, including uncommitted work, and use `--parent-self`.
 - **Cloud thread:** provider IDs drop the `acp-` prefix: use `grok` and `cursor` in both the spawn and the `provider models` check. Both use the Cursor login; never start a sign-in yourself. Pass `--shared-sandbox` for Grok Build, and never copy the repo to `/tmp`. Cursor can't share a sandbox, so start it as a plain child: it gets a copy of your code, uncommitted work included. Never use `--top-level` (you can't read or wait for it). If `thread show` hides the model there, an accepted spawn is the proof.
 
-A route fails when the provider or model check fails, the spawn errors, `room-cli thread show` reports a different model or effort, or the first turn errors (gateway errors, auth errors, quota or balance limits). Archive the failed thread before moving on. If Grok Build fails, try the Cursor backup once. If Cursor also fails, stop, archive the failed thread, and report both errors. Never switch to another model or route.
+A route fails when the provider or model check fails, the spawn errors, `room-cli thread show` reports a different model or effort, or the first turn errors (gateway errors, auth errors, quota or balance limits). Archive the failed thread before moving on. If Grok Build fails, try the Cursor backup once. If Cursor also fails, stop, archive the failed thread, and report both errors. Never switch to another model, effort, or route.
 
 ## Review brief
 
@@ -60,4 +60,4 @@ answer in short, in plain english. BE EXTREMELY CONCISE.
 
 Use `room-cli thread wait` and `room-cli thread output`. Verify this review actually completed; idle status, timeouts, gateway errors, and queued retries are not completion. If the active route dies mid-review, retry it once with the same brief; if Grok Build still fails, fall back to Cursor.
 
-Return the completed reviewer's full final response verbatim, followed by one line naming the route and effort used (and why Cursor was used, if it fell back).
+Return the completed reviewer's full final response verbatim, followed by one line naming the route used (and why Cursor was used, if it fell back).
