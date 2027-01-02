@@ -29,14 +29,14 @@ Before spawning, confirm `room-cli provider models acp-grok --json` lists `grok-
 
 Use it only when Grok Build is unavailable or fails. Before spawning, confirm `room-cli provider models acp-cursor --selected-model grok-5-beta --json` lists `grok-5-beta` with `max` (the plain list can hide it).
 
-Both routes share one subscription, so a usage limit on one likely blocks the other. Never use OpenRouter, Vercel, the xAI API, or a bare `grok` or `cursor-agent` shell run.
+A usage limit on one route may also block the other. Never use OpenRouter, Vercel, the xAI API, or a bare `grok` or `cursor-agent` shell run.
 
 ## Run
 
 Read `/room-cli` and follow its launch checks.
 
 - **Local thread:** reuse the current environment, including uncommitted work, and use `--parent-self`.
-- **Cloud thread:** provider IDs drop the `acp-` prefix: use `grok` and `cursor` in both the spawn and the `provider models` check. Both use the Cursor login; never start a sign-in yourself. Pass `--shared-sandbox` for Grok Build, and never copy the repo to `/tmp`. Cursor can't share a sandbox, so start it as a plain child: it gets a copy of your code, uncommitted work included. Never use `--top-level` (you can't read or wait for it). If `thread show` hides the model there, an accepted spawn is the proof.
+- **Cloud thread:** provider IDs drop the `acp-` prefix: use `grok` and `cursor`. Skip the `provider models` checks: Cloud can't list Grok's levels and refuses `--selected-model`. Spawn with `--reasoning-level max`; a refused spawn or a failed first turn means that route failed. Never start a sign-in yourself. Pass `--shared-sandbox` for Grok Build, and never copy the repo to `/tmp`. Cursor can't share a sandbox, so start it as a plain child: it gets a copy of your code, uncommitted work included. Never use `--top-level` (you can't read or wait for it). If `thread show` hides the model there, an accepted spawn is the proof.
 
 A route fails when the provider or model check fails, the spawn errors, `room-cli thread show` reports a different model or effort, or the first turn errors (gateway errors, auth errors, quota or balance limits). Archive the failed thread before moving on. If Grok Build fails, try the Cursor backup once. If Cursor also fails, stop, archive the failed thread, and report both errors. Never switch to another model, effort, or route.
 
